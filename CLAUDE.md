@@ -80,6 +80,16 @@ Además, hay que mirar la hoja `--preview` de **todo** el video (unos 48 cuadros
 - Si hay audio original de la persona, va al inicio con la etiqueta "AUDIO ORIGINAL".
 - Se da crédito al clip original y se cierra invitando a recordarla en los comentarios.
 
+## 5d. Publicidad para clientes (ej. GameBros)
+- Se usa la voz original de quien habla en el video (limpia y normalizada) y música baja con *sidechain*.
+- Estilo de las referencias de CapCut (`docs/ingenieria_inversa_gamebros_capcut.md`):
+  - subtítulos palabra por palabra;
+  - texto detrás de la persona;
+  - un corte a motion graphics cada vez que se nombra el producto.
+- Los clips de juego van **sin textos, marcas, HUD ni subtítulos** (se recortan).
+- Cierre con el logo del cliente, las direcciones y su @. Sin marca XE ni @DuplexDragon_ a menos que Carlos lo pida.
+- Videos 4K a 120 fps: primero se hace un proxy a 1080×1920 a 30 fps. Los Drive grandes se bajan con `gdown`.
+
 ## 8. Redes sociales (Claude como social media manager de Carlos)
 - Toda descripción sigue `motion_graphics/docs/REDES_SOCIALES.md`. El orden es fijo:
   1. gancho de una línea con palabra clave;
