@@ -68,3 +68,17 @@ def blancos(a, orig, fuerza=.8):
     m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))).astype(np.float32)[..., None] / 255 * fuerza
     f = a.astype(np.float32); l = (f @ LW)[..., None]
     return np.clip(f * (1 - m) + np.repeat(l, 3, 2) * m, 0, 255).astype(np.uint8)
+
+def piel_original(a, orig, fuerza=.9, sat_piel=1.08):
+    """La piel conserva el COLOR del original (solo toma el brillo del cuadro corregido).
+    Así el look puede ser muy vivo sin que la piel se vea gris, roja ni naranja."""
+    o = orig.astype(np.float32); y = o @ LW
+    cb = -.1687 * o[..., 0] - .3313 * o[..., 1] + .5 * o[..., 2]; cr = .5 * o[..., 0] - .4187 * o[..., 1] - .0813 * o[..., 2]
+    sat = (o.max(2) - o.min(2)) / np.maximum(o.max(2), 1)
+    m = (np.clip((cr - 4) / 5, 0, 1) * np.clip((34 - cr) / 6, 0, 1) * np.clip((-cb - 2) / 5, 0, 1) * np.clip((cb + 36) / 6, 0, 1)
+         * np.clip((y - 40) / 30, 0, 1) * np.clip((sat - .06) / .06, 0, 1) * np.clip((.6 - sat) / .1, 0, 1))
+    from PIL import Image, ImageFilter
+    m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(np.float32)[..., None] / 255 * fuerza
+    f = a.astype(np.float32); lf = (f @ LW)[..., None]; lo = y[..., None]
+    t = lf + (o - lo) * sat_piel * (lf / np.maximum(lo, 1))                        # color del original, brillo del corregido
+    return np.clip(f * (1 - m) + t * m, 0, 255).astype(np.uint8)

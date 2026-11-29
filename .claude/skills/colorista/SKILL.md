@@ -42,9 +42,11 @@ Herramientas en `motion_graphics/color/`:
   - Detecta la piel en el cuadro **original** y la lleva a la proporción natural de la referencia (R:G:B ≈ 1 : 0,73 : 0,54).
   - **Siempre se aplica después de `vivo`**, porque si no la piel queda roja o naranja.
 - `blancos(a, orig)`: lo que era blanco en el original (cajas de consola, papel) vuelve a ser neutro y no queda crema.
-- Orden en el render: `blancos(piel(vivo(aplicar(cuadro)), original), original)` y, al final, la ganancia de uniformidad del cuadro.
+- `piel_original(a, orig)`: **la opción preferida.** La piel conserva el color del original y solo toma el brillo del cuadro corregido. Carlos rechazó la piel teñida (roja, naranja o gris).
+- Orden en el render: `blancos(piel_original(vivo(aplicar(cuadro)), original), original)` y, al final, la ganancia de uniformidad del cuadro.
 
 ## Reglas
+- **La piel nunca se tiñe con el look.** Si la piel se ve roja, naranja o gris, usar `piel_original`.
 - Nunca corregir de más: si la piel queda naranja o gris, bajar `--fuerza` (0,6–0,8).
 - Las luces LED moradas o azules de una tienda tiñen las sombras: es normal que queden algo frías. No forzar más allá de los límites.
 - Los gráficos (motion graphics) **no** se colorean; solo el video de cámara.
