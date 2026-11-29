@@ -51,26 +51,40 @@ LOGO = L.rcard(Image.open(os.path.join(PD, "logo_gamebros.jpg")).convert("RGBA")
 def pur():
     im = Image.new("RGBA", (W, H), PUR + (255,)); return im
 def big(im, txt, T, t0, col, y, size=210):
-    slam(im, txt, ANTON(size), 360, y, T, t0, col)
+    f = IT(900, size)
+    while f.getlength(txt) > 600: f = IT(900, f.size - 6)
+    slam(im, txt, f, 360, y, T, t0, col)
+def kick(im, txt, T, t0, col, y, size=30):
+    """Etiqueta chica en sans espaciada (como 'chapter 8' de las referencias)."""
+    if T < t0: return
+    lay = text_layer("  ".join(txt.upper()) if len(txt) < 14 else txt.upper(), SANS(700, size), col)
+    if col == WHITE:
+        o = Image.new("RGBA", (lay.width + 16, lay.height + 16)); sh = Image.new("RGBA", lay.size, (30, 0, 60, 255)); sh.putalpha(lay.getchannel("A").filter(ImageFilter.GaussianBlur(4)))
+        o.alpha_composite(sh, (8, 10)); o.alpha_composite(lay, (8, 8)); lay = o
+    paste(im, lay, 360, y, clamp01((T - t0) * 6))
+def tint(img, col):
+    o = Image.new("RGBA", img.size, col + (255,)); o.putalpha(img.getchannel("A")); return o
+PS = tint(Image.open(os.path.join(PD, "logo_ps.png")).convert("RGBA"), PUR); XB = tint(Image.open(os.path.join(PD, "logo_xbox.png")).convert("RGBA"), WHITE)
+def logo_in(im, lg, w, y, T, t0):
+    p = ease_back(prog(T, t0, t0 + .25), 1.6)
+    if p > 0: l = lg.resize((max(1, int(w * p)), max(1, int(lg.height * w / lg.width * p))), Image.LANCZOS); paste(im, l, 360, y, clamp01(p * 2))
 def cut_scene(kind, T, t0):
     if kind == "fc27a":
         im = pur(); stripes(im, T, t0, WHITE); ring(im, 360, 720, 320, T * 1.5, LILL, .35)
-        paste(im, text_layer("el nuevo", IT(900, 56), WHITE), 360, 175, clamp01((T - t0) * 6))
-        big(im, "FC 27", T, t0 + .02, WHITE, 300); clipcard(im, "fc1", 7.6, T, t0 + .12, (600, 560), 790)
+        kick(im, "el nuevo", T, t0, WHITE, 175); big(im, "FC 27", T, t0 + .02, WHITE, 300); clipcard(im, "fc1", 7.6, T, t0 + .12, (600, 560), 790)
     elif kind == "play":
-        im = bg("w", ""); big(im, "PLAY 5", T, t0, PUR, 640, 170)
+        im = bg("w", ""); logo_in(im, PS, 300, 540, T, t0); big(im, "Play 5", T, t0 + .05, PUR, 800, 150)
     elif kind == "xbox":
-        im = pur(); big(im, "XBOX", T, t0, WHITE, 640, 190)
+        im = pur(); logo_in(im, XB, 260, 540, T, t0); big(im, "Xbox", T, t0 + .05, WHITE, 800, 160)
     elif kind == "torneo":
         im = pur(); stripes(im, T, t0, WHITE); ring(im, 360, 720, 320, T * 1.5, LILL, .35)
-        paste(im, text_layer("un torneo con", IT(900, 58), WHITE), 360, 175, clamp01((T - t0) * 6))
-        big(im, "TUS AMIGOS", T, t0 + .1, WHITE, 290, 120); clipcard(im, "fc2", 19.0, T, t0 + .15, (620, 462), 740)
+        kick(im, "un torneo con", T, t0, WHITE, 175); big(im, "tus amigos", T, t0 + .1, WHITE, 290, 130); clipcard(im, "fc2", 19.0, T, t0 + .15, (620, 462), 740)
     elif kind == "fc27b":
         im = bg("w", ""); stripes(im, T, t0, PUR, .5)
-        big(im, "FC 27", T, t0, PUR, 230); clipcard(im, "fc1", 16.0, T, t0 + .08, (600, 560), 720)
+        kick(im, "soportes de control", T, t0, PUR, 150); big(im, "FC 27", T, t0, PUR, 260); clipcard(im, "fc1", 16.0, T, t0 + .08, (600, 560), 720)
     elif kind == "fc27c":
         im = pur(); stripes(im, T, t0, WHITE); ring(im, 360, 720, 320, T * 1.5, LILL, .35)
-        big(im, "FC 27", T, t0, WHITE, 230); clipcard(im, "fc2", 28.5, T, t0 + .08, (620, 462), 720)
+        kick(im, "no te quedes sin", T, t0, WHITE, 150); big(im, "FC 27", T, t0, WHITE, 260); clipcard(im, "fc2", 28.5, T, t0 + .08, (620, 462), 720)
     else:                                                           # cierre de la tienda: logo + las dos sedes
         im = pur(); stripes(im, T, t0, WHITE); ring(im, 360, 380, 280, T * 1.4, LILL, .35); ring(im, 360, 380, 230, -T * 1.6, WHITE, .3, 3, 24)
         pl = ease_back(prog(T, t0, t0 + .4), 1.3)
@@ -100,34 +114,55 @@ def caption(ov, T):
     lay = text_layer(w.strip(".,:"), IT(900, 92) if k else SANS(800, 50), WHITE)
     o = Image.new("RGBA", (lay.width + 16, lay.height + 16)); sh = Image.new("RGBA", lay.size, (20, 0, 40, 255)); sh.putalpha(lay.getchannel("A").filter(ImageFilter.GaussianBlur(4)))
     o.alpha_composite(sh, (8, 12)); o.alpha_composite(lay, (8, 8)); s_ = lerp(1.25, 1, p)
-    o = o.resize((max(1, int(o.width * s_)), max(1, int(o.height * s_)))); paste(ov, o, 360, 1040, p)
+    o = o.resize((max(1, int(o.width * s_)), max(1, int(o.height * s_)))); paste(ov, o, 360, 760, p)
+def label2(ov, small, bigw, T, t0, y=1010):
+    if T < t0: return
+    p = eo(clamp01((T - t0) / .2)); kick(ov, small, T, t0, WHITE, y - 62, 26)
+    lay = text_layer(bigw, IT(900, 96), WHITE); o = Image.new("RGBA", (lay.width + 20, lay.height + 20)); sh = Image.new("RGBA", lay.size, (40, 0, 70, 255))
+    sh.putalpha(lay.getchannel("A").filter(ImageFilter.GaussianBlur(6))); o.alpha_composite(sh, (10, 14)); o.alpha_composite(lay, (10, 10))
+    o = o.resize((max(1, int(o.width * lerp(1.2, 1, p))), max(1, int(o.height * lerp(1.2, 1, p))))); paste(ov, o, 360, y, p)
 def overlay(T):
     ov = canvas()
-    if 8.4 < T < 11.0: pop(ov, SN.namechip("SOPORTES DE CONTROL", PUR, WHITE, 34), 360, 860, T, 8.4, .3)
-    if 9.4 < T < 11.0: pop(ov, SN.namechip("MESSI · CRISTIANO RONALDO", WHITE, PUR, 28), 360, 920, T, 9.45, .3)
-    if 12.5 < T < 13.25: pop(ov, SN.namechip("TU CONSOLA", PUR, WHITE, 36), 360, 860, T, 12.55, .3)
-    if 13.25 < T < 14.75: stamp(ov, "PRECIO INCREÍBLE", 360, 870, T, 13.3, PUR, -5, 72)
-    if 16.3 < T < 17.25: pop(ov, SN.namechip("SOPORTES DE CONTROL", PUR, WHITE, 34), 360, 860, T, 16.35, .3)
-    if 21.0 < T < 24.2: stamp(ov, "¡NO LO DEJES PASAR!", 360, 870, T, 21.1, PUR, -5, 64)
-    if 27.6 < T < VEND: stamp(ov, "¡JUEGAZO!", 360, 870, T, 27.7, PUR, -6, 96)
-    caption(ov, T); return ov
+    if 8.4 < T < 11.0: pop(ov, SN.namechip("SOPORTES DE CONTROL", PUR, WHITE, 34), 360, 960, T, 8.4, .3)
+    if 9.4 < T < 11.0: pop(ov, SN.namechip("MESSI · CRISTIANO RONALDO", WHITE, PUR, 28), 360, 1020, T, 9.45, .3)
+    if 12.5 < T < 13.25: pop(ov, SN.namechip("TU CONSOLA", PUR, WHITE, 36), 360, 1000, T, 12.55, .3)
+    if 13.25 < T < 14.75: label2(ov, "precio", "increíble", T, 13.3)
+    if 16.3 < T < 17.25: pop(ov, SN.namechip("SOPORTES DE CONTROL", PUR, WHITE, 34), 360, 1000, T, 16.35, .3)
+    if 21.0 < T < 24.2: label2(ov, "no lo dejes", "pasar", T, 21.1)
+    if 27.6 < T < VEND: label2(ov, "está siendo un", "juegazo", T, 27.7)
+    if not (13.25 < T < 14.75 or 21.0 < T < 24.2 or 27.6 < T < VEND): caption(ov, T)
+    return ov
 
 # --- texto detrás de la persona (recorte con IA de los cuadros del inicio y de "GameBros") ---
-BEHIND = [(0.25, 1.95, "DICIEMBRE"), (19.95, 21.0, "GAMEBROS")]
-MK = os.path.join(PD, "masks")
+BEHIND = [(0.25, 1.95, "diciembre"), (19.95, 21.0, "GameBros")]
+MK = os.path.join(PD, "masks2")
 def behind(frame, T):
     for a, b, txt in BEHIND:
         if a <= T < b:
             i = int(T * 30); mp = os.path.join(MK, f"m{i:04d}.png")
-            if not os.path.exists(mp): return frame
+            if not os.path.exists(mp):                                  # máscaras cada 3 cuadros: se usa la más cercana
+                cand = [j for j in range(i - 3, i + 4) if os.path.exists(os.path.join(MK, f"m{j:04d}.png"))]
+                if not cand: return frame
+                mp = os.path.join(MK, f"m{min(cand, key=lambda j: abs(j - i)):04d}.png")
             m = Image.open(mp).convert("L").resize((FW, FH), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
-            p = eo(clamp01((T - a) / .25)); f = ANTON(300)
-            while f.getlength(txt) > 1000: f = ANTON(f.size - 4)
+            p = eo(clamp01((T - a) / .25)); f = IT(900, 330)
+            while f.getlength(txt) > 1020: f = IT(900, f.size - 4)
             lay = Image.new("RGBA", (FW, FH)); d = ImageDraw.Draw(lay)
-            d.text((FW / 2, lerp(700, 560, p)), txt, font=f, fill=WHITE + (int(255 * p),), anchor="mm", stroke_width=3, stroke_fill=PUR + (int(255 * p),))
+            d.text((FW / 2, lerp(520, 400, p)), txt, font=f, fill=WHITE + (int(255 * p),), anchor="mm")
             out = frame.copy(); out.alpha_composite(lay); person = frame.copy(); person.putalpha(m); out.alpha_composite(person); return out
     return frame
 
+sys.path.insert(0, "/home/user/finanzas/motion_graphics/color"); import igualar as IG
+COL = json.load(open(os.path.join(PD, "color.json"))); CUR_T = [0.0]
+_VIG = None
+def grade(img):
+    global _VIG
+    if _VIG is None:
+        yy, xx = np.mgrid[:FH, :FW]; _VIG = (1 - .22 * (((xx - FW / 2) / (FW / 2)) ** 2 + ((yy - FH / 2) / (FH / 2)) ** 2) / 2)[..., None].astype(np.float32)
+    a = IG.vivo(IG.aplicar(np.asarray(img.convert("RGB")), COL["match"]), vib=.85, contraste=1.08, led=.55).astype(np.float32) / 255     # shot match + look gamer vivo
+    gi = COL["ganancias"]; x = CUR_T[0] * COL["fps_muestras"]; i0 = int(min(max(x, 0), len(gi) - 1)); i1 = min(i0 + 1, len(gi) - 1); fr_ = min(max(x - i0, 0), 1)
+    a = a * (np.array(gi[i0], np.float32) * (1 - fr_) + np.array(gi[i1], np.float32) * fr_)                       # uniformidad cuadro a cuadro
+    return Image.fromarray((np.clip(a * _VIG, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
 class Reader:
     def __init__(s, start=0.0):
         s.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-i", PROXY, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); s.last = None
@@ -145,7 +180,7 @@ def punch(img, T):
 def frame(T, foot):
     for a, b, kind in CUTS:
         if a <= T < b: return cut_scene(kind, T, a).resize((FW, FH), Image.LANCZOS).convert("RGB")
-    img = behind(foot, T); img = punch(img, T)
+    CUR_T[0] = T; img = behind(grade(foot), T); img = punch(img, T)
     img.alpha_composite(overlay(T).resize((FW, FH), Image.LANCZOS))
     if T < .08: img = Image.blend(img, Image.new("RGBA", (FW, FH), WHITE + (255,)), .6 * (1 - T / .08))
     return img.convert("RGB")

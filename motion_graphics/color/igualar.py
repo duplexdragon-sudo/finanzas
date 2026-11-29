@@ -31,3 +31,15 @@ if __name__ == "__main__":
     if a.crop: x, y, w, h = map(int, a.crop.split(",")); r = r.crop((x, y, x + w, y + h))
     p = calcular(np.asarray(r), [np.asarray(Image.open(f).convert("RGB")) for f in a.frames.split(",")], a.fuerza)
     json.dump(p, open(a.out, "w"), indent=1); print(json.dumps({k: v for k, v in p.items() if not k.startswith("curva")}, indent=1))
+
+def vivo(a, vib=.55, contraste=1.06, led=.35):
+    """Look gamer: vibrance (sube más los colores apagados), un poco más de contraste
+    y devuelve parte del morado/azul de los LED en las sombras. Cuida la piel (tonos naranjas suben menos)."""
+    f = a.astype(np.float32) / 255; l = (f @ LW)[..., None]
+    sat = f.max(2, keepdims=True) - f.min(2, keepdims=True)
+    piel = ((f[..., 0:1] > f[..., 1:2]) & (f[..., 1:2] > f[..., 2:3])).astype(np.float32) * .5      # naranjas: la mitad del efecto
+    f = np.clip(l + (f - l) * (1 + vib * (1 - sat) * (1 - piel)), 0, 1)
+    f = np.clip(.5 + (f - .5) * contraste, 0, 1)
+    b = np.clip((f[..., 2:3] - f[..., 0:1]) * 3, 0, 1) * np.clip(1 - l / .5, 0, 1)
+    f = np.clip(f + b * led * np.array([.10, -.02, .22], np.float32), 0, 1)                         # morado LED en sombras
+    return (f * 255).astype(np.uint8)
