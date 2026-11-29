@@ -181,7 +181,7 @@ def punch(img, T):
 def frame(T, foot):
     for a, b, kind in CUTS:
         if a <= T < b: return cut_scene(kind, T, a).resize((FW, FH), Image.LANCZOS).convert("RGB")
-    CUR_T[0] = T; img = behind(grade(foot), T); img = punch(img, T)
+    CUR_T[0] = T; img = behind(foot, T); img = punch(img, T)            # color original, sin gradación (lo pidió Carlos)
     img.alpha_composite(overlay(T).resize((FW, FH), Image.LANCZOS))
     if T < .08: img = Image.blend(img, Image.new("RGBA", (FW, FH), WHITE + (255,)), .6 * (1 - T / .08))
     return img.convert("RGB")
