@@ -36,6 +36,14 @@ Herramientas en `motion_graphics/color/`:
    - Sin altas luces quemadas (más de 2 %) ni negros aplastados (más de 4 %).
 6. Mirar la hoja `*_hoja.jpg`: todos los cuadros tienen que verse iguales.
 
+## Look gamer y protecciones (en `igualar.py`)
+- `vivo(a, vib, contraste, led)`: look vivo para contenido gamer. Aplica vibrance (sube más los colores apagados), algo de contraste y devuelve el morado/azul de los LED a las sombras.
+- `piel(a, orig)`: calificador de piel.
+  - Detecta la piel en el cuadro **original** y la lleva a la proporción natural de la referencia (R:G:B ≈ 1 : 0,73 : 0,54).
+  - **Siempre se aplica después de `vivo`**, porque si no la piel queda roja o naranja.
+- `blancos(a, orig)`: lo que era blanco en el original (cajas de consola, papel) vuelve a ser neutro y no queda crema.
+- Orden en el render: `blancos(piel(vivo(aplicar(cuadro)), original), original)` y, al final, la ganancia de uniformidad del cuadro.
+
 ## Reglas
 - Nunca corregir de más: si la piel queda naranja o gris, bajar `--fuerza` (0,6–0,8).
 - Las luces LED moradas o azules de una tienda tiñen las sombras: es normal que queden algo frías. No forzar más allá de los límites.

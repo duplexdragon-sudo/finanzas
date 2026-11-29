@@ -43,3 +43,28 @@ def vivo(a, vib=.55, contraste=1.06, led=.35):
     b = np.clip((f[..., 2:3] - f[..., 0:1]) * 3, 0, 1) * np.clip(1 - l / .5, 0, 1)
     f = np.clip(f + b * led * np.array([.10, -.02, .22], np.float32), 0, 1)                         # morado LED en sombras
     return (f * 255).astype(np.uint8)
+
+def piel(a, orig, fuerza=.7, objetivo=(1.0, .73, .54)):
+    """Calificador de piel: detecta la piel en el cuadro ORIGINAL (antes del color) y en el cuadro corregido
+    la lleva a la proporción R:G:B de una piel natural (la de la referencia ≈ 1 : 0,76 : 0,61), manteniendo su brillo.
+    Así el look puede ser muy saturado y la piel no queda roja ni naranja."""
+    o = orig.astype(np.float32); y = .299 * o[..., 0] + .587 * o[..., 1] + .114 * o[..., 2]
+    cb = -.1687 * o[..., 0] - .3313 * o[..., 1] + .5 * o[..., 2]; cr = .5 * o[..., 0] - .4187 * o[..., 1] - .0813 * o[..., 2]
+    sat = (o.max(2) - o.min(2)) / np.maximum(o.max(2), 1)
+    m = (np.clip((cr - 5) / 5, 0, 1) * np.clip((32 - cr) / 6, 0, 1) * np.clip((-cb - 3) / 5, 0, 1) * np.clip((cb + 34) / 6, 0, 1)
+         * np.clip((y - 45) / 30, 0, 1) * np.clip((sat - .07) / .06, 0, 1) * np.clip((.55 - sat) / .1, 0, 1))      # solo tonos piel (no blancos ni grises)
+    from PIL import Image, ImageFilter
+    m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))).astype(np.float32)[..., None] / 255 * fuerza
+    f = a.astype(np.float32); lum = (f @ np.array([.299, .587, .114], np.float32))[..., None]
+    t = np.array(objetivo, np.float32); t = t / (t @ np.array([.299, .587, .114], np.float32))
+    tgt = lum * t
+    return np.clip(f * (1 - m) + tgt * m, 0, 255).astype(np.uint8)
+
+def blancos(a, orig, fuerza=.8):
+    """Protege los blancos: lo que en el original era blanco o gris claro (caja de consola, papel) vuelve a ser neutro."""
+    o = orig.astype(np.float32); y = o @ LW * 1.0; sat = (o.max(2) - o.min(2)) / np.maximum(o.max(2), 1)
+    m = (np.clip((y - 150) / 40, 0, 1) * np.clip((.16 - sat) / .08, 0, 1))
+    from PIL import Image, ImageFilter
+    m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))).astype(np.float32)[..., None] / 255 * fuerza
+    f = a.astype(np.float32); l = (f @ LW)[..., None]
+    return np.clip(f * (1 - m) + np.repeat(l, 3, 2) * m, 0, 255).astype(np.uint8)

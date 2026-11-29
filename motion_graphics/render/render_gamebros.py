@@ -130,7 +130,7 @@ def overlay(T):
     if 16.3 < T < 17.25: pop(ov, SN.namechip("SOPORTES DE CONTROL", PUR, WHITE, 34), 360, 1000, T, 16.35, .3)
     if 21.0 < T < 24.2: label2(ov, "no lo dejes", "pasar", T, 21.1)
     if 27.6 < T < VEND: label2(ov, "está siendo un", "juegazo", T, 27.7)
-    if not (13.25 < T < 14.75 or 21.0 < T < 24.2 or 27.6 < T < VEND): caption(ov, T)
+    if not (13.25 < T < 14.75 or 21.0 < T < 24.2 or 27.6 < T < VEND or any(a <= T < b for a, b, _ in BEHIND)): caption(ov, T)
     return ov
 
 # --- texto detrás de la persona (recorte con IA de los cuadros del inicio y de "GameBros") ---
@@ -159,7 +159,8 @@ def grade(img):
     global _VIG
     if _VIG is None:
         yy, xx = np.mgrid[:FH, :FW]; _VIG = (1 - .22 * (((xx - FW / 2) / (FW / 2)) ** 2 + ((yy - FH / 2) / (FH / 2)) ** 2) / 2)[..., None].astype(np.float32)
-    a = IG.vivo(IG.aplicar(np.asarray(img.convert("RGB")), COL["match"]), vib=.85, contraste=1.08, led=.55).astype(np.float32) / 255     # shot match + look gamer vivo
+    o_ = np.asarray(img.convert("RGB"))
+    a = IG.blancos(IG.piel(IG.vivo(IG.aplicar(o_, COL["match"]), vib=.85, contraste=1.08, led=.55), o_), o_).astype(np.float32) / 255     # shot match + look gamer vivo + calificador de piel
     gi = COL["ganancias"]; x = CUR_T[0] * COL["fps_muestras"]; i0 = int(min(max(x, 0), len(gi) - 1)); i1 = min(i0 + 1, len(gi) - 1); fr_ = min(max(x - i0, 0), 1)
     a = a * (np.array(gi[i0], np.float32) * (1 - fr_) + np.array(gi[i1], np.float32) * fr_)                       # uniformidad cuadro a cuadro
     return Image.fromarray((np.clip(a * _VIG, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
