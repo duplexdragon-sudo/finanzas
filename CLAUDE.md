@@ -90,6 +90,14 @@ Además, hay que mirar la hoja `--preview` de **todo** el video (unos 48 cuadros
 - Cierre con el logo del cliente, las direcciones y su @. Sin marca XE ni @DuplexDragon_ a menos que Carlos lo pida.
 - Videos 4K a 120 fps: primero se hace un proxy a 1080×1920 a 30 fps. Los Drive grandes se bajan con `gdown`.
 
+## 5e. Color (agente colorista)
+- Todo video grabado con cámara pasa por la skill **colorista** (`.claude/skills/colorista`):
+  1. medir;
+  2. shot match con la referencia;
+  3. uniformidad cuadro a cuadro;
+  4. verificar con el vectorscopio y la forma de onda.
+- El color tiene que verse uniforme en todo el video (variación de brillo y de color mínima entre cuadros).
+
 ## 8. Redes sociales (Claude como social media manager de Carlos)
 - Toda descripción sigue `motion_graphics/docs/REDES_SOCIALES.md`. El orden es fijo:
   1. gancho de una línea con palabra clave;

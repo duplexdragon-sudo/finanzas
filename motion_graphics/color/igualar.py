@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Shot match: calcula una corrección fija (curva de luma + balance por zonas + saturación) para que un video
+se parezca a una referencia. Uso: igualar.py --ref ref.jpg [--crop x,y,w,h] --frames a.png,b.png,... --out params.json [--fuerza 0.85]"""
+import argparse, json, numpy as np
+from PIL import Image
+LW = np.array([.299, .587, .114], np.float32); ZON = ((0, .25), (.25, .65), (.65, 1.01))
+def zonas(f, l):
+    return [f[(l >= a) & (l < b)].mean(0) if ((l >= a) & (l < b)).any() else np.array([.5, .5, .5]) for a, b in ZON]
+def calcular(ref, frames, fuerza=.85):
+    r = ref.astype(np.float32) / 255; lr = r @ LW
+    v = np.concatenate([x.reshape(-1, 3) for x in frames]).astype(np.float32) / 255; lv = v @ LW
+    qs = np.linspace(0, 100, 21); src = np.percentile(lv, qs); dst = np.percentile(lr, qs)
+    dst = src + (dst - src) * fuerza; src = np.maximum.accumulate(src + np.arange(21) * 1e-5)
+    lv2 = np.interp(lv, src, dst); v2 = v * (lv2 / np.maximum(lv, 1e-4))[:, None]
+    zr, zv = zonas(r, lr), zonas(np.clip(v2, 0, 1), lv2)
+    gan = [list(map(float, 1 + ((a / np.maximum(b, 1e-3)) / ((a / np.maximum(b, 1e-3)) @ LW) * (b @ LW / max(float(a @ LW), 1e-3)) - 1) * fuerza)) for a, b in zip(zr, zv)]
+    gan = [[float(np.clip(x, .72, 1.35)) for x in g] for g in gan]                        # límites: nunca corregir de más
+    vz = np.clip(v2 * np.array(gan[1], np.float32), 0, 1)
+    sr = float((r.max(1) - r.min(1)).mean()); sv = float((vz.max(1) - vz.min(1)).mean())
+    return {"curva_src": src.tolist(), "curva_dst": dst.tolist(), "ganancias_zonas": gan, "saturacion": float(np.clip(1 + (sr / max(sv, 1e-3) - 1) * fuerza, .8, 1.4))}
+def aplicar(a, p):
+    f = a.astype(np.float32) / 255; l = f @ LW
+    l2 = np.interp(l, p["curva_src"], p["curva_dst"]); f = f * (l2 / np.maximum(l, 1e-4))[..., None]
+    w = [np.clip(1 - l2 / .35, 0, 1), np.clip(1 - np.abs(l2 - .45) / .3, 0, 1), np.clip((l2 - .55) / .45, 0, 1)]
+    tot = sum(w) + 1e-4; g = sum(wi[..., None] * np.array(gi, np.float32) for wi, gi in zip(w, p["ganancias_zonas"])) / tot[..., None]
+    f = np.clip(f * g, 0, 1); ll = (f @ LW)[..., None]; f = np.clip(ll + (f - ll) * p["saturacion"], 0, 1)
+    return (f * 255).astype(np.uint8)
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--ref"); ap.add_argument("--crop"); ap.add_argument("--frames"); ap.add_argument("--out"); ap.add_argument("--fuerza", type=float, default=.85)
+    a = ap.parse_args(); r = Image.open(a.ref).convert("RGB")
+    if a.crop: x, y, w, h = map(int, a.crop.split(",")); r = r.crop((x, y, x + w, y + h))
+    p = calcular(np.asarray(r), [np.asarray(Image.open(f).convert("RGB")) for f in a.frames.split(",")], a.fuerza)
+    json.dump(p, open(a.out, "w"), indent=1); print(json.dumps({k: v for k, v in p.items() if not k.startswith("curva")}, indent=1))
