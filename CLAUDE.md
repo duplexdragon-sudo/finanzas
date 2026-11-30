@@ -98,6 +98,18 @@ Además, hay que mirar la hoja `--preview` de **todo** el video (unos 48 cuadros
   4. verificar con el vectorscopio y la forma de onda.
 - El color tiene que verse uniforme en todo el video (variación de brillo y de color mínima entre cuadros).
 
+## 5f. Serie de investigación "Gambino 19" (estilo tablero, `render/render_caso.py`)
+- Toda investigación en formato tablero se llama **Gambino 19**: un cartel con el nombre arriba del tablero y en el título del expediente.
+- **Tipografía:** Gloock (`motion_graphics/fuentes/gloock-400.ttf`) para títulos. Es la gratuita más parecida a la referencia de Carlos.
+- **Paleta 1:** Linen `#FDF1E2` · Dolphin `#655A7C` · Amethyst `#AB92BF`.
+- **Paleta 2:** Merino `#F5EEDD` · Rock Blue `#84B3CE` · Venice Blue `#16587B`.
+- **Cómo se usan:**
+  - tablero de fieltro Dolphin con marco Amethyst sobre una mesa Venice Blue oscura;
+  - papeles Linen y Merino;
+  - notas Amethyst y Rock Blue;
+  - hilos Rock Blue;
+  - sello Venice Blue.
+
 ## 8. Redes sociales (Claude como social media manager de Carlos)
 - Toda descripción sigue `motion_graphics/docs/REDES_SOCIALES.md`. El orden es fijo:
   1. gancho de una línea con palabra clave;
