@@ -1,0 +1,6 @@
+{
+ "gambino_morado": {"Linen": "#FDF1E2", "Dolphin": "#655A7C", "Amethyst": "#AB92BF"},
+ "gambino_azul":   {"Merino": "#F5EEDD", "Rock Blue": "#84B3CE", "Venice Blue": "#16587B"},
+ "lluvia":         {"Shadow Black": "#121212", "Stormy Gray": "#3E3E3E", "Rainy Slate": "#696969", "Wet Concrete": "#A8A8A8", "Misty White": "#E3E3E3"},
+ "duplex_dragon":  {"Morado": "#7310A5", "Lila": "#A661C4", "Lila claro": "#E4CDEE", "Blanco": "#FFFFFF", "Tinta": "#111111"}
+}

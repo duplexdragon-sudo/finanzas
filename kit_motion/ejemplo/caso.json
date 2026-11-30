@@ -1,0 +1,32 @@
+{
+ "tema": "gambino",
+ "marca": "@DuplexDragon_",
+ "musica": null,
+ "piezas": [
+  {"tipo": "cartel", "id": "titulo", "x": 1300, "y": 330, "giro": -1, "titulo": "Gambino 19", "sub": "INVESTIGACIÓN · CASO BONK"},
+  {"tipo": "documento", "id": "exp", "x": 760, "y": 820, "giro": -3, "sub": "VALORANT ESPORTS · EMEA", "titulo": "Gambino 19",
+   "filas": [["CASO", "BONK (trampa)"], ["TORNEO", "VCT EMEA Kickoff"], ["", "Open Qualifier #1"], ["FECHAS", "6-7 NOV 2026"], ["FALTA", "TRAMPA"], ["NORMA", "Art. 4.3"]],
+   "pie": "Fuente: Riot Games"},
+  {"tipo": "nota", "id": "fecha", "x": 1620, "y": 600, "giro": 5, "lineas": ["6-7 NOV", "2026"], "color": "nota1", "tam": 70, "w": 420, "h": 360},
+  {"tipo": "polaroid", "id": "aurora", "x": 1700, "y": 1260, "giro": 4, "titulo": "AURORA", "lineas": ["con Derke", "BONK ganó 2-1", "Bind 15-13"], "pie": "eliminados por BONK"},
+  {"tipo": "nota", "id": "reporte", "x": 720, "y": 1600, "giro": -6, "lineas": ["REPORTES", "DE TRAMPA", "-> ANTICHEAT"], "color": "nota2", "tam": 54},
+  {"tipo": "ficha", "id": "coach", "x": 1300, "y": 1880, "giro": -2, "nombre": "Massimo#365", "rol": "HEAD COACH", "ancho": 440},
+  {"tipo": "nota", "id": "dq", "x": 620, "y": 2240, "giro": 4, "lineas": ["8 NOV", "DESCALIFICADOS", "y partidos", "rejugados"], "color": "nota1", "tam": 52, "h": 440},
+  {"tipo": "ficha", "id": "j1", "x": 520, "y": 2860, "giro": -4, "nombre": "WaddlesThePig", "rol": "JUGADOR", "ancho": 330},
+  {"tipo": "ficha", "id": "j2", "x": 930, "y": 2950, "giro": 3, "nombre": "kubfu", "rol": "JUGADOR", "ancho": 330},
+  {"tipo": "ficha", "id": "j3", "x": 1340, "y": 2880, "giro": -2, "nombre": "Corsa", "rol": "JUGADOR", "ancho": 330},
+  {"tipo": "ficha", "id": "j4", "x": 1750, "y": 2950, "giro": 4, "nombre": "Kaaru", "rol": "JUGADOR", "ancho": 330},
+  {"tipo": "ficha", "id": "j5", "x": 2140, "y": 2860, "giro": -3, "nombre": "deqadz", "rol": "JUGADOR", "ancho": 330},
+  {"tipo": "lista", "id": "sentencia", "x": 1300, "y": 1500, "cae_al_final": 8, "titulo": "Resolución oficial",
+   "items": [["Massimo#365 (coach)", "48 MESES"], ["WaddlesThePig", "48 MESES"], ["kubfu", "48 MESES"], ["Corsa", "48 MESES"], ["Kaaru", "48 MESES"], ["deqadz", "48 MESES"]],
+   "texto": ["Suspensión de todas las", "competencias de Riot."], "sello": "SANCIONADOS"}
+ ],
+ "hilos": [["coach", "j1"], ["coach", "j2"], ["coach", "j3"], ["coach", "j4"], ["coach", "j5"]],
+ "camara": [
+  {"frase": 0, "x": 1300, "y": 1150, "ancho": 1500, "giro": 0}, {"frase": 0, "x": 760, "y": 820, "ancho": 900, "giro": -2},
+  {"frase": 1, "x": 1620, "y": 600, "ancho": 760, "giro": 3}, {"frase": 2, "x": 1700, "y": 1260, "ancho": 820, "giro": 2},
+  {"frase": 3, "x": 720, "y": 1600, "ancho": 820, "giro": -3}, {"frase": 4, "x": 1300, "y": 1880, "ancho": 820, "giro": -1},
+  {"frase": 6, "x": 620, "y": 2240, "ancho": 820, "giro": 2}, {"frase": 7, "x": 1330, "y": 2500, "ancho": 1900, "giro": 0},
+  {"frase": 8, "x": 1300, "y": 1500, "ancho": 1150, "giro": 0}, {"frase": 9, "x": 1300, "y": 1800, "ancho": 2500, "giro": 0}
+ ]
+}

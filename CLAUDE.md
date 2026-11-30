@@ -2,6 +2,7 @@
 
 Estas reglas salen de las correcciones que Carlos hizo video tras video. Se cumplen **siempre**, sin que él tenga que repetirlas.
 El código vive en `motion_graphics/` y la guía técnica completa está en `APRENDIZAJE_MOTION.md`.
+**Kit para empezar (fuentes, efectos, plantilla de tablero y paletas):** `kit_motion/LEEME_PRIMERO.md`.
 **Estructura base de todo video de noticia:** `motion_graphics/docs/ESTRUCTURA_VIDEO_NOTICIA.md`, que toma como modelo `render/render_c9.py`.
 
 ## 1. Antes de entregar (obligatorio)
@@ -109,6 +110,8 @@ Además, hay que mirar la hoja `--preview` de **todo** el video (unos 48 cuadros
   - notas Amethyst y Rock Blue;
   - hilos Rock Blue;
   - sello Venice Blue.
+
+- **Tema "lluvia":** Cormorant Garamond itálica con los grises Shadow Black `#121212`, Stormy Gray `#3E3E3E`, Rainy Slate `#696969`, Wet Concrete `#A8A8A8` y Misty White `#E3E3E3`.
 
 ## 8. Redes sociales (Claude como social media manager de Carlos)
 - Toda descripción sigue `motion_graphics/docs/REDES_SOCIALES.md`. El orden es fijo:
