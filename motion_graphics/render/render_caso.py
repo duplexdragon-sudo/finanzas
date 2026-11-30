@@ -136,7 +136,7 @@ def cam(T):
             p = 0 if T < hold else (T - hold) / max(.01, tb - hold); p = p * p * (3 - 2 * p)
             v = [a[i] + (b_[i] - a[i]) * p for i in (1, 2, 3, 4)]; drift = (T - ta) * 10
             return v[0] + drift, v[1] - drift * .4, v[2] * (1 - .02 * min(1, (T - ta) / 3)), v[3], p
-    a = pts[-1][1]; return a[1], a[2], a[3] * (1 - .02 * min(1, T - pts[-1][0])), a[4], 0
+    a = pts[-1][1]; e = T - pts[-1][0]; return a[1] + e * 25, a[2] - e * 30, a[3] * (1 - .05 * e), a[4] + e * .8, 0
 def frame(T):
     cx, cy, vw, rot, moving = cam(T); vh = vw * H / W; tilt = .09                 # inclinación: la parte de arriba se ve más lejos
     sx, sy = vw / 2, vh / 2; c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
@@ -155,7 +155,7 @@ def frame(T):
     yy, xx = np.mgrid[:H, :W]; dist = np.sqrt(((xx - W / 2) / (W * .55)) ** 2 + ((yy - H * .46) / (H * .42)) ** 2)
     k = np.clip((dist - .45) / .5, 0, 1)[..., None]; a = a * (1 - k) + bl * k
     light = np.clip(1.12 - .55 * dist, .25, 1.12)[..., None]; a = a * light * np.array([1.04, .98, .9])
-    a = np.clip(a + rng.normal(0, 4, (H, W, 1)), 0, 255).astype(np.uint8)
+    a = np.clip(a + rng.normal(0, 2.5, (H, W, 1)), 0, 255).astype(np.uint8)
     out = Image.fromarray(a).convert("RGBA"); d = ImageDraw.Draw(out)
     d.text((40, 175), "@DuplexDragon_", font=SANS(18), fill=(255, 255, 255, 170), anchor="lm")
     if T < .1: out = Image.blend(out, Image.new("RGBA", (W, H), (0, 0, 0, 255)), 1 - T / .1)
