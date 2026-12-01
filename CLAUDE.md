@@ -1,9 +1,24 @@
-# Reglas de Carlos (@DuplexDragon_) para los videos de Valorant
+# Reglas de Carlos (@DuplexDragon_) para sus videos: FC 27, Valorant y GTA VI
 
 Estas reglas salen de las correcciones que Carlos hizo video tras video. Se cumplen **siempre**, sin que él tenga que repetirlas.
 El código vive en `motion_graphics/` y la guía técnica completa está en `APRENDIZAJE_MOTION.md`.
 **Kit para empezar (fuentes, efectos, plantilla de tablero y paletas):** `kit_motion/LEEME_PRIMERO.md`.
 **Estructura base de todo video de noticia:** `motion_graphics/docs/ESTRUCTURA_VIDEO_NOTICIA.md`, que toma como modelo `render/render_c9.py`.
+
+## 0. Nichos del canal (desde dic 2026)
+Carlos ya no hace solo Valorant: el canal cubre los **3 nichos más rentables**, **FC 27, Valorant y GTA VI**. Todas las reglas de este archivo valen para los tres. Lo que cambia por nicho:
+
+| | Valorant | FC 27 | GTA VI |
+|---|---|---|---|
+| Identidad | Morado de la marca + habilidades girando | Morado de la marca + acento verde césped `#2E9E4F` | Morado de la marca + acento atardecer Vice City (rosa `#FF4FA3` / naranja `#FF8A3D`) |
+| Anillo que gira | Habilidades del agente | Escudos de clubes o íconos de jugadores, en un solo color | Íconos del juego (armas, autos, estrellas de búsqueda) dibujados en un solo color |
+| Formatos fuertes | Noticias de equipos, fichajes, guías de agentes tecla por tecla, homenajes, tablero Gambino 19 | Noticias, mejores cartas y fichajes de Ultimate Team, tácticas y trucos tecla por tecla, eventos | Noticias y fechas, secretos y easter eggs, guías de misiones, comparaciones, tablero Gambino 19 para historias |
+| Fuentes para verificar | vlr.gg, Liquipedia, Riot | EA Sports (sitio y X oficial), FUTBIN o FUTWIZ para cartas | Rockstar Games (sitio y Newswire oficial) |
+| Marca de agua | @DuplexDragon_ | @DuplexDragon_ | @DuplexDragon_ |
+
+- **Nunca rumores como hechos:** sobre todo en GTA VI, todo lo que no venga de Rockstar se dice "según reportes" o "filtración".
+- No se usan logos ni arte oficial como si el video fuera de la marca: el video siempre es de Carlos (@DuplexDragon_).
+- Los videos de LoL siguen con la marca XE (sección 5b).
 
 ## 1. Antes de entregar (obligatorio)
 Ningún video se manda sin pasar estas 4 revisiones:
@@ -122,6 +137,10 @@ Además, hay que mirar la hoja `--preview` de **todo** el video (unos 48 cuadros
   5. créditos;
   6. hashtags.
 - **Máximo 5 hashtags**, siempre con **#DuplexDragon**, y nada de #fyp, #viral ni #parati.
+- Hashtags base por nicho (se completan con los del tema exacto):
+  - Valorant: `#Valorant #ValorantEspañol`
+  - FC 27: `#FC27 #EAFC27`
+  - GTA VI: `#GTA6 #GTAVI`
 - Se entregan versiones para **Instagram, TikTok y YouTube Shorts**.
 
 ## 7. Guardar siempre
