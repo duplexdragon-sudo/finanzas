@@ -75,6 +75,8 @@ Además, hay que mirar la hoja `--preview` de **todo** el video (unos 48 cuadros
 - Antes de entregar se revisa el video final cada medio segundo, escena por escena, para confirmar que lo que se ve coincide con lo que se dice.
 - La voz es Andrés (ElevenLabs, eleven_v4) a 1,1×, y el guion tiene frases cortas.
 - Fuentes en una banda al final. Se cierra con una pregunta para comentar y la @DuplexDragon_.
+- **Todo cierre pide que lo sigan:** la voz dice "sígueme para más…" y en pantalla sale el botón **+ SEGUIR** con la @DuplexDragon_ (después de comentar y compartir).
+- **Trucos de FC 27** (`render/render_fc_skills.py`): mismo estilo que la guía de Hush. Morado y blanco, un truco por escena con su clip sincronizado, estrellas o "NUEVO EN FC 27", y los botones de PlayStation uno por uno con la tecla de Xbox debajo.
 - Cada entrega incluye:
   - el video final comprimido (`*_final.mp4`);
   - la portada para IG en 4K y en 4:5 (`portada_tpl.py`);
