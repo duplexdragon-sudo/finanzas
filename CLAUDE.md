@@ -16,6 +16,7 @@ Carlos ya no hace solo Valorant: el canal cubre los **3 nichos más rentables**,
 | Fuentes para verificar | vlr.gg, Liquipedia, Riot | EA Sports (sitio y X oficial), FUTBIN o FUTWIZ para cartas | Rockstar Games (sitio y Newswire oficial) |
 | Marca de agua | @DuplexDragon_ | @DuplexDragon_ | @DuplexDragon_ |
 
+- **Cómo se dice GTA en la voz:** "ge-te-a", a la española (en el guion se escribe "Gé Té Á"), y **sin decir el "seis"**: "en el ge-te-a", "secretos del ge-te-a". En pantalla sí va "GTA 6".
 - **Nunca rumores como hechos:** sobre todo en GTA VI, todo lo que no venga de Rockstar se dice "según reportes" o "filtración".
 - No se usan logos ni arte oficial como si el video fuera de la marca: el video siempre es de Carlos (@DuplexDragon_).
 - Los videos de LoL siguen con la marca XE (sección 5b).
