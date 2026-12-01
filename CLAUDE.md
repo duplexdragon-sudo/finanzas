@@ -3,6 +3,7 @@
 Estas reglas salen de las correcciones que Carlos hizo video tras video. Se cumplen **siempre**, sin que él tenga que repetirlas.
 El código vive en `motion_graphics/` y la guía técnica completa está en `APRENDIZAJE_MOTION.md`.
 **Kit para empezar (fuentes, efectos, plantilla de tablero y paletas):** `kit_motion/LEEME_PRIMERO.md`.
+**Plantilla genérica de noticia (sin código nuevo):** `render/_plantilla_noticia.py` + un `noticia.json` (ejemplo en `motion_graphics/ejemplo_noticia/`). Guía del motor para otro Claude o el Productor: `motion_graphics/LEEME_MOTOR.md`.
 **Estructura base de todo video de noticia:** `motion_graphics/docs/ESTRUCTURA_VIDEO_NOTICIA.md`, que toma como modelo `render/render_c9.py`.
 
 ## 0. Nichos del canal (desde dic 2026)

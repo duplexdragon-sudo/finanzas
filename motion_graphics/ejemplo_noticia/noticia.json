@@ -1,0 +1,18 @@
+{
+ "nicho": "valorant",
+ "musica": "c9_ext84.wav",
+ "escenas": [
+  {"tipo": "gancho", "voz": "Xynapse debuta este jueves en Ráis of Kuín.", "titulo": "XYNAPSE DEBUTA", "logo": "logos/xynapse.png", "chip": "RISE OF QUEEN", "chip_en": "Ráis"},
+  {"tipo": "titulo", "voz": "Es el torneo femenino de Valorant de I I Si Entertéinment, con veinte equipos.", "chip": "EL TORNEO", "titulo": "TORNEO FEMENINO",
+   "clip": {"archivo": "clips/jugada.mp4", "recorte": [0, 497, 720, 405], "desde": 0, "hasta": 7.5, "momento": 2.5, "en": "Valorant"},
+   "notas": [{"texto": "EEC ENTERTAINMENT", "en": "Entertéinment"}, {"texto": "20 EQUIPOS", "en": "veinte", "ok": true}]},
+  {"tipo": "titulo", "voz": "Ichimon y el resto del roster ya están listas.", "chip": "EL ROSTER", "titulo": "LISTAS PARA JUGAR", "imagen": "fotos/ichimon.png",
+   "notas": [{"texto": "ICHIMON", "en": "Ichimon"}, {"texto": "7 JUGADORAS", "en": "roster", "ok": true}]},
+  {"tipo": "logos", "voz": "Su primer rival: Panela más cincuenta y siete.", "chip": "JORNADA 1", "titulo": "EL PRIMER RIVAL", "vs": true, "destacado": 0,
+   "logos": [{"archivo": "logos/xynapse.png", "nombre": "XYNAPSE", "en": "Su"}, {"archivo": "logos/panela57.png", "nombre": "PANELA+57", "en": "Panela"}]},
+  {"tipo": "fecha", "voz": "Jueves tres de diciembre, a las nueve y media de la noche, en Héiven.", "chip": "EL DEBUT", "titulo": "ANÓTALO", "dia": 3, "mes": "DIC", "semana": "JUEVES", "en": "tres",
+   "notas": [{"texto": "9:30 P. M.", "en": "nueve"}, {"texto": "MAPA: HAVEN", "en": "Héiven"}]},
+  {"tipo": "cta", "voz": "¿Quién gana? Te leo en los comentarios, compártelo con tu dúo... y sígueme para más noticias de Valorant.", "linea1": "¿Quién", "linea2": "GANA?",
+   "fuentes": ["Fuentes: Rise of Queen (EEC Entertainment) · GamerPlug", "Clip de ejemplo: Riot Games"]}
+ ]
+}
