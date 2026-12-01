@@ -86,6 +86,8 @@ Además, hay que mirar la hoja `--preview` de **todo** el video (unos 48 cuadros
 ## 5a. Presentación de roster (equipos de Carlos, ej. Xynapse)
 - **Xynapse Esports (XYN)** es el equipo de creadores de Carlos. Su marca es el logo **XE** (`motion_graphics/marcas/marca_xe.png`) y va en sus videos.
 - **Efecto espejo roto** (`render/demo_espejo.py`): el póster del roster es un espejo que se agrieta, estalla en pedazos, cada jugadora sale volando hacia la cámara y luego entra su clip.
+- **Nada de amarillo ni dorado:** siempre blanco (sobre morado) o morado (sobre blanco). La corona también va en blanco.
+- **Logos de otros equipos:** si Carlos los manda sueltos, se usan esos en vez de los recortes del gráfico. Todos en un solo color, disco blanco con el símbolo morado.
 - **Nombre con verificado tipo Instagram:** píldora blanca con el nombre y la insignia azul de verificado (`verified()`).
 - **Los clips de jugadas van completos y grandes:** se muestra el cuadro 16:9 entero, casi a todo el ancho (680 px), para que se vea el arma, el kill feed y las habilidades. Nunca se recortan los lados para llenar un cuadro vertical.
 

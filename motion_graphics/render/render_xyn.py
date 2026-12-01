@@ -51,7 +51,7 @@ def logo(n, sz, purple_bg, glow=False):
         disc, sym = (WHITE, PUR) if purple_bg else (PUR, WHITE)
         c = Image.new("RGBA", (164, 164)); ImageDraw.Draw(c).ellipse((0, 0, 163, 163), fill=disc + (255,))
         s = Image.new("RGBA", (164, 164), sym + (255,)); s.putalpha(MASK[n]); c.alpha_composite(s)
-        if glow: ImageDraw.Draw(c).ellipse((3, 3, 160, 160), outline=GOLD + (255,), width=9)
+        if glow: ImageDraw.Draw(c).ellipse((9, 9, 154, 154), outline=sym + (255,), width=7)
         _LC[key] = shadow(c.resize((sz, sz), Image.LANCZOS), 6, 6, .3)
     return _LC[key]
 ALL = [f"{g}{k}" for g in "ABCDE" for k in range(1, 5)]
@@ -76,8 +76,8 @@ def plaque(sz, col, col2):
     for k in range(3): d.rounded_rectangle((w * .25, h * (.62 + k * .09), w * .75, h * (.62 + k * .09) + h * .035), 4, fill=col2 + (255,))
     return shadow(c, 10, 10, .3)
 def pur(T, name):
-    im = Image.new("RGBA", (W, H), PUR + (255,)); stripes(im, T, SEG[name], WHITE); ring(im, 360, 640, 330, T * 1.5, LILL, .35); ring(im, 360, 640, 280, -T * 1.6, GOLD, .4, 3, 24); return im
-def white(T): im = bg("w"); ring(im, 360, 640, 300, T * 1.4, GOLD, .4, 3, 22); return im
+    im = Image.new("RGBA", (W, H), PUR + (255,)); stripes(im, T, SEG[name], WHITE); ring(im, 360, 640, 330, T * 1.5, LILL, .35); ring(im, 360, 640, 280, -T * 1.6, WHITE, .3, 3, 24); return im
+def white(T): im = bg("w"); ring(im, 360, 640, 300, T * 1.4, PUR, .25, 3, 22); return im
 def flash(im, T, ts):
     tt = T - max([x for x in ts if x <= T] or [-9])
     return Image.blend(im, canvas(LILL + (255,)), .75 * (1 - tt / .12)) if 0 < tt < .12 and T > .3 else im
@@ -87,7 +87,7 @@ def fit(txt, size, maxw=580):
     return f
 def chip(txt, col, fg, size=28): return F.chip(txt, col, fg, size)
 def head(im, T, t0, chip_txt, title, fg, pb):
-    pop(im, chip(chip_txt, GOLD, WHITE, 30), 360, 205, T, t0 + .05, .3); slam(im, title, fit(title, 84), 360, 275, T, t0 + .1, fg)
+    pop(im, chip(chip_txt, WHITE if pb else PUR, PUR if pb else WHITE, 30), 360, 205, T, t0 + .05, .3); slam(im, title, fit(title, 84), 360, 275, T, t0 + .1, fg)
 def note(im, T, t0, txt, pb, y):
     pop(im, chip(txt, WHITE if pb else PUR, PUR if pb else WHITE, 30), 360, y, T, t0 - .05, .3)
 def ringlogos(im, T, cx, cy, r, sz, pb, a=1.0, t0=0.0, xe_front=True):
@@ -138,10 +138,10 @@ def scene(name, T):
             ringlogos(im, T, 360, 640, 255, 62, True, .9, .1); pop(im, logo("D2", 230, True, glow=True), 360, 640, T, .05, .35)
         elif T < tc:
             im = white(T); slam(im, "RISE OF QUEEN", fit("RISE OF QUEEN", 96), 360, 270, T, tb, PUR)
-            pop(im, crown(300, GOLD), 360, 610, T, tb + .05, .35); pop(im, logo("D2", 120, False, glow=True), 360, 860, T, tb + .25, .3)
+            pop(im, crown(300, PUR), 360, 610, T, tb + .05, .35); pop(im, logo("D2", 120, False, glow=True), 360, 860, T, tb + .25, .3)
         else:
             im = pur(T, name); slam(im, "TORNEO FEMENINO", fit("TORNEO FEMENINO", 90), 360, 270, T, tc, WHITE)
-            pop(im, chip("VALORANT", GOLD, WHITE, 44), 360, 380, T, tc + .2, .3)
+            pop(im, chip("VALORANT", WHITE, PUR, 44), 360, 380, T, tc + .2, .3)
             pc = ease_back(prog(T, tc + .1, tc + .45), 1.2)
             if pc > 0:
                 pst = POSTER.resize((int(330 * lerp(.8, 1, pc)), int(330 * POSTER.height / POSTER.width * lerp(.8, 1, pc))), Image.LANCZOS)
@@ -149,7 +149,7 @@ def scene(name, T):
         return flash(im, T, (tb, tc))
     pb = name in PURPLE_SC; fg = WHITE if pb else PUR; im = pur(T, name) if pb else white(T)
     if name == "L1":
-        head(im, T, t0, "EL TORNEO", "RISE OF QUEEN", fg, pb); pop(im, crown(230, GOLD), 360, 520, T, t0 + .2, .35)
+        head(im, T, t0, "EL TORNEO", "RISE OF QUEEN", fg, pb); pop(im, crown(230, PUR), 360, 520, T, t0 + .2, .35)
         note(im, T, wx(1, "organiza"), "ORGANIZA EEC ENTERTAINMENT", pb, 740)
         note(im, T, wx(1, "primer"), "SU PRIMER TORNEO FEMENINO", pb, 810)
         note(im, T, wx(1, "Colombia"), "COLOMBIA Y LATINOAMÉRICA", pb, 880)
@@ -157,7 +157,7 @@ def scene(name, T):
         tv = wx(2, "veinte"); tcor = wx(2, "corona") - .1
         counter(im, T, tv - .1, tv + .6, 0, 20, ANTON(110), 360, 250, WHITE)
         ringlogos(im, T, 360, 650, 270, 66, True, 1, t0 + .1)
-        pop(im, crown(220, GOLD), 360, 640, T, tcor, .35)
+        pop(im, crown(220, WHITE), 360, 640, T, tcor, .35)
         note(im, T, wx(2, "una"), "UNA SOLA CORONA", pb, 1010)
     elif name == "L3":
         head(im, T, t0, "FORMATO", "ASÍ SE JUEGA", fg, pb)
@@ -167,10 +167,10 @@ def scene(name, T):
             bx = Image.new("RGBA", (560, 250)); d = ImageDraw.Draw(bx); d.rounded_rectangle((0, 0, 559, 249), 26, fill=PUR + (255,))
             d.text((280, 34), "FASE DE GRUPOS", font=ANTON(40), fill=WHITE, anchor="mm")
             for gi, g in enumerate("ABCDE"):
-                x = 70 + gi * 105; d.text((x, 82), g, font=ANTON(36), fill=GOLD if g == "D" else WHITE, anchor="mm")
+                x = 70 + gi * 105; d.text((x, 82), g, font=ANTON(36), fill=WHITE if g == "D" else (190, 150, 220), anchor="mm")
                 for k in range(4):
                     on = T >= wx(3, "cinco") - .05 + gi * .06
-                    c = (GOLD if g == "D" else WHITE) if on else (150, 90, 190)
+                    c = (WHITE if g == "D" else (190, 150, 220)) if on else (150, 90, 190)
                     d.ellipse((x - 14, 108 + k * 34, x + 14, 136 + k * 34), fill=c + (255,))
             paste(im, shadow(bx.resize((max(1, int(560 * p)), max(1, int(250 * p)))), 10, 10, .3), 360, 520, clamp01(p * 2))
         note(im, T, wx(3, "cinco"), "5 GRUPOS DE 4 EQUIPOS", pb, 700)
@@ -179,11 +179,11 @@ def scene(name, T):
         if q > 0:
             bx = Image.new("RGBA", (560, 150)); d = ImageDraw.Draw(bx); d.rounded_rectangle((0, 0, 559, 149), 26, fill=INK + (255,))
             d.text((280, 42), "ELIMINACIÓN DIRECTA", font=ANTON(42), fill=WHITE, anchor="mm")
-            for k in range(4): y = 82 + k * 14; d.line((150, y, 230, y), fill=GOLD + (255,), width=4)
-            d.line((230, 82, 230, 96), fill=GOLD + (255,), width=4); d.line((230, 110, 230, 124), fill=GOLD + (255,), width=4)
-            d.line((230, 89, 300, 89), fill=GOLD + (255,), width=4); d.line((230, 117, 300, 117), fill=GOLD + (255,), width=4)
-            d.line((300, 89, 300, 117), fill=GOLD + (255,), width=4); d.line((300, 103, 380, 103), fill=GOLD + (255,), width=4)
-            cr = crown(56, GOLD); bx.alpha_composite(cr, (392, 82))
+            for k in range(4): y = 82 + k * 14; d.line((150, y, 230, y), fill=WHITE + (255,), width=4)
+            d.line((230, 82, 230, 96), fill=WHITE + (255,), width=4); d.line((230, 110, 230, 124), fill=WHITE + (255,), width=4)
+            d.line((230, 89, 300, 89), fill=WHITE + (255,), width=4); d.line((230, 117, 300, 117), fill=WHITE + (255,), width=4)
+            d.line((300, 89, 300, 117), fill=WHITE + (255,), width=4); d.line((300, 103, 380, 103), fill=WHITE + (255,), width=4)
+            cr = crown(56, WHITE); bx.alpha_composite(cr, (392, 82))
             paste(im, shadow(bx.resize((max(1, int(560 * q)), max(1, int(150 * q)))), 10, 10, .3), 360, 900, clamp01(q * 2))
     elif name == "L4":
         tg, tj = wx(4, "Grupo") - .05, wx(4, "junto") - .05
@@ -195,7 +195,7 @@ def scene(name, T):
                 p = ease_back(prog(T, t0 + .1 + gi * .08, t0 + .4 + gi * .08), 1.4)
                 if p <= 0: continue
                 if isD and hp > 0:
-                    bar = Image.new("RGBA", (600, 104)); ImageDraw.Draw(bar).rounded_rectangle((0, 0, 599, 103), 30, fill=GOLD + (255,)); paste(im, bar, 360, y, hp)
+                    bar = Image.new("RGBA", (600, 104)); ImageDraw.Draw(bar).rounded_rectangle((0, 0, 599, 103), 30, fill=(255, 255, 255, 60), outline=WHITE + (255,), width=4); paste(im, bar, 360, y, hp)
                 paste(im, text_layer(g, ANTON(int(54 * sc)), WHITE), 105, y, a * clamp01(p * 2))
                 for k in range(4):
                     n = f"{g}{k + 1}"; paste(im, logo(n, int(78 * sc * p * (1.15 if n == "D2" else 1)), True, glow=n == "D2"), 210 + k * 120, y, a * clamp01(p * 2))
@@ -206,11 +206,11 @@ def scene(name, T):
                 p = ease_back(prog(T, tt, tt + .35), 1.5)
                 if p <= 0: continue
                 paste(im, logo(n, int((190 if big else 160) * p), True, glow=big), x, y, clamp01(p * 2))
-                paste(im, chip(NAMES_D[n], GOLD if big else WHITE, WHITE if big else PUR, 26), x, y + 135, clamp01(p * 2))
+                paste(im, chip(NAMES_D[n], WHITE, PUR, 32 if big else 24), x, y + 135, clamp01(p * 2))
         return flash(im, T, (tj,))
     elif name == "L5":
         head(im, T, t0, "EL PREMIO", "LA CORONA", fg, pb)
-        pop(im, plaque(200, PUR, GOLD), 230, 560, T, wx(5, "placa") - .1, .35); pop(im, headphones(200, PUR), 500, 560, T, wx(5, "audífonos") - .15, .35)
+        pop(im, plaque(200, PUR, WHITE), 230, 560, T, wx(5, "placa") - .1, .35); pop(im, headphones(200, PUR), 500, 560, T, wx(5, "audífonos") - .15, .35)
         note(im, T, wx(5, "placa"), "PLACA PARA LAS CAMPEONAS", pb, 800)
         note(im, T, wx(5, "audífonos"), "6 AUDÍFONOS PARA EL ROSTER", pb, 870)
     elif name == "L6":
@@ -233,7 +233,7 @@ def scene(name, T):
         tr = wx(8, "reinas") - .1
         pop(im, logo("D2", 200, True, glow=True), 360, 330, T, t0 + .05, .35)
         slam(im, "CONOCE A LAS", fit("CONOCE A LAS", 70), 360, 500, T, wx(8, "conoce") - .1, WHITE)
-        slam(im, "REINAS", ANTON(150), 360, 610, T, tr, GOLD)
+        slam(im, "REINAS", ANTON(150), 360, 610, T, tr, WHITE)
         pc = ease_back(prog(T, tr + .2, tr + .5), 1.2)
         if pc > 0:
             pst = POSTER.resize((260, int(260 * POSTER.height / POSTER.width)), Image.LANCZOS); fr = Image.new("RGBA", (pst.width + 10, pst.height + 10), WHITE + (255,)); fr.alpha_composite(pst, (5, 5))
