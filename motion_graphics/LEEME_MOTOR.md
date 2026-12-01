@@ -4,6 +4,21 @@ Este paquete trae **todo** lo que se usa para hacer los Reels de Carlos: el moto
 
 **Antes de hacer cualquier video, lee `REGLAS.md`.** Son las correcciones que Carlos hizo video tras video, y se cumplen siempre.
 
+## 0. Correr la plantilla desde este repositorio (PC de Carlos / Productor)
+El repo ya trae lo necesario para la plantilla, sin depender de material de otros videos:
+- `motion_graphics/render/_plantilla_noticia.py` + `motor_base.py` (motor liviano: no carga fotos, voces ni clips de otros proyectos al importarse).
+- `motion_graphics/fonts/` (Anton, Poppins, Playfair), `motion_graphics/audio/` (efectos `*.48.wav`).
+- `motion_graphics/audio/musica/`: vacía a propósito (la música no se sube). Si no hay canción, el video sale sin música de fondo; para ponerla, copia el archivo ahí y escribe su nombre en `"musica"` del `noticia.json`.
+- `motion_graphics/ejemplo_noticia/`: ejemplo con la voz en mp3 + tiempos (`voz/lXX.mp3` y `lXX.json`); el wav se crea solo al correr.
+```
+git pull
+cd motion_graphics/render
+python -X utf8 _plantilla_noticia.py ../ejemplo_noticia --preview
+python -X utf8 _plantilla_noticia.py ../ejemplo_noticia ../ejemplo_noticia/video.mp4
+```
+Los clips y fotos de personas no se suben a GitHub: si un `noticia.json` apunta a un clip que no existe, la escena sale sin él.
+Los demás scripts (render_c9, render_hush, etc.) necesitan su material completo: vienen en el zip `duplexdragon_motor.zip`.
+
 ## 1. Instalar (una sola vez)
 - Python 3.10 o más nuevo.
 - `pip install pillow numpy scipy fonttools`

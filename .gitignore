@@ -1,1 +1,8 @@
 __pycache__/
+# audio y video que genera el motor (nunca se suben)
+motion_graphics/**/voz/*.wav
+motion_graphics/**/voz.wav
+motion_graphics/**/voz_pro.wav
+motion_graphics/**/sfx.wav
+motion_graphics/**/mezcla.wav
+motion_graphics/**/*.mp4

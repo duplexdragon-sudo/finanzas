@@ -1,0 +1,2 @@
+Pon aquí la canción de fondo (wav o mp3) y su nombre en "musica" dentro de noticia.json.
+No se sube música a GitHub (derechos y peso). Si la carpeta está vacía, la plantilla hace el video sin música de fondo.

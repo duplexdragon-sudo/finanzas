@@ -27,12 +27,10 @@ Clip:  {"archivo", "recorte": [x,y,w,h] (solo la zona de juego), "desde", "hasta
 import os, sys, math, wave, json, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import render_smg as S, render_tenz_morado as TM
-S.fade_bottom = TM.fade_bottom
-from render_smg import (W, H, PUR, LIL, LILL, WHITE, INK, ANTON, IT, SANS, bg, shadow, clamp01, text_layer, paste, prog, eo, lerp, canvas,
+import motor_base as S                                   # motor liviano: no carga material de otros videos
+from motor_base import (W, H, PUR, LIL, LILL, WHITE, INK, ANTON, IT, SANS, bg, shadow, clamp01, text_layer, paste, prog, eo, lerp, canvas,
                         scale_about, word, pop, ease_back, slam, ring, stripes, particles, brackets, U, counter)
-import render_loud as L
-import render_sen as SN
+L = SN = S
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30
 
 # ---------- proyecto ----------
@@ -44,10 +42,14 @@ if "--guion" in sys.argv:
     json.dump([e["voz"] for e in ESC], open(os.path.join(PD, "guion.json"), "w"), ensure_ascii=False, indent=1)
     print("guion.json listo: ahora python3 gen_voz.py", PD); sys.exit()
 ACC = {"valorant": WHITE, "fc27": (46, 158, 79), "gta": (255, 79, 163)}.get(CFG.get("nicho", "valorant"), WHITE)
-SONG = os.path.join(HERE, "..", "audio", "musica", CFG.get("musica", "c9_ext84.wav"))
+SONG = os.path.join(HERE, "..", "audio", "musica", CFG.get("musica", "c9_ext84.wav"))   # si no está, el video va sin música de fondo
 def P(rel): return rel if os.path.isabs(rel) else os.path.join(PD, rel)
 
 N = len(ESC); DL, WT = [], []
+for i in range(N):                                     # si solo está el mp3 de ElevenLabs (como en el repo), se arma el wav acelerado 1,1×
+    wv, mp = os.path.join(PD, "voz", f"l{i:02d}.wav"), os.path.join(PD, "voz", f"l{i:02d}.mp3")
+    if not os.path.exists(wv) and os.path.exists(mp):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp, "-af", "atempo=1.1", "-ar", "48000", "-ac", "2", wv], check=True)
 for i in range(N):
     w = wave.open(os.path.join(PD, "voz", f"l{i:02d}.wav")); DL.append(w.getnframes() / w.getframerate())
     al = json.load(open(os.path.join(PD, "voz", f"l{i:02d}.json"))); ws, cur, st = [], "", None
@@ -165,7 +167,7 @@ def scene(name, T):
         if e.get("chip"): pop(im, chip(e["chip"], WHITE if pb else PUR, PUR if pb else WHITE, 40), 360, 960, T, wx(k, e.get("chip_en")) - .05, .3)
     elif tipo == "titulo":
         head(im, T, t0, e, fg, pb); nn = len(e.get("notas", []))
-        if e.get("clip"):
+        if e.get("clip") and os.path.exists(P(e["clip"]["archivo"])):      # si falta el clip, la escena sigue sin él
             clip(im, e["clip"], k, T, t0, 560); notes(im, T, k, e, pb, 880)
         elif e.get("imagen"):
             pop(im, imagen(e["imagen"], 520, 440 - 40 * max(0, nn - 2)), 360, 560 - 20 * max(0, nn - 2), T, t0 + .15, .35); notes(im, T, k, e, pb, 860 - 30 * max(0, nn - 2))
@@ -225,7 +227,7 @@ def frame(T):
         p = dc / .18; lay = canvas(); d = ImageDraw.Draw(lay); x = lerp(-200, W + 900, p)
         d.polygon([(x - 900, 0), (x, 0), (x - 500, H), (x - 1400, H)], fill=PUR + (255,)); img.alpha_composite(lay)
     s = 1 + .06 * (1 - eo(clamp01(dc / .35))) if idx > 0 else 1; img = scale_about(img, s, bg=WHITE + (255,))
-    S.HITS[:] = hits(); img = S.impact_fx(img, T)
+    img = S.impact_fx(img, T, hits())
     if T < .08: img = Image.blend(img, canvas(WHITE + (255,)), .7 * (1 - T / .08))
     if T > DUR - .8: img = Image.blend(img, canvas(WHITE + (255,)), prog(T, DUR - .8, DUR - .1))
     return img.convert("RGB")
@@ -249,7 +251,12 @@ def audio(out):
         w = wave.open(os.path.join(PD, name), "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(arr, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(PD, "voz.wav"), "-filter_complex",
                     f"[0:a]loudnorm=I=-15:TP=-1.5:LRA=11,apad=whole_dur={DUR},atrim=0:{DUR}[o]", "-map", "[o]", "-ar", "48000", os.path.join(PD, "voz_pro.wav")], check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(PD, "voz_pro.wav"), "-stream_loop", "-1", "-i", SONG, "-i", os.path.join(PD, "sfx.wav"), "-filter_complex",
+    song = SONG if os.path.exists(SONG) else None      # sin canción en audio/musica/: va sin música de fondo
+    if song is None:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(PD, "voz_pro.wav"), "-i", os.path.join(PD, "sfx.wav"), "-filter_complex",
+                        f"[0:a][1:a]amix=inputs=2:normalize=0:duration=first,atrim=0:{DUR},afade=t=out:st={DUR - 1.5}:d=1.5,alimiter=limit=0.95[a]",
+                        "-map", "[a]", "-ar", "48000", out], check=True); return
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(PD, "voz_pro.wav"), "-stream_loop", "-1", "-i", song, "-i", os.path.join(PD, "sfx.wav"), "-filter_complex",
                     f"[0:a]asplit=2[vx][key];[1:a]aresample=48000,equalizer=f=3000:t=q:w=1.2:g=-4,volume=0.34[m];"
                     f"[m][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[md];"
                     f"[vx][md][2:a]amix=inputs=3:normalize=0:duration=first,atrim=0:{DUR},afade=t=out:st={DUR - 1.5}:d=1.5,alimiter=limit=0.95[a]",
