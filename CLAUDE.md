@@ -83,6 +83,12 @@ Además, hay que mirar la hoja `--preview` de **todo** el video (unos 48 cuadros
   - la portada para IG en 4K y en 4:5 (`portada_tpl.py`). **Siempre con fondo blanco y cuadrícula**: cinta morada con el título, pastilla negra, la persona o el jugador recortado y la pregunta en morado debajo, sin tapar a nadie. **Nunca fondo morado en la portada.**
   - la descripción para IG, TikTok y Shorts según `docs/REDES_SOCIALES.md` (**máximo 5 hashtags**).
 
+## 5a. Presentación de roster (equipos de Carlos, ej. Xynapse)
+- **Xynapse Esports (XYN)** es el equipo de creadores de Carlos. Su marca es el logo **XE** (`motion_graphics/marcas/marca_xe.png`) y va en sus videos.
+- **Efecto espejo roto** (`render/demo_espejo.py`): el póster del roster es un espejo que se agrieta, estalla en pedazos, cada jugadora sale volando hacia la cámara y luego entra su clip.
+- **Nombre con verificado tipo Instagram:** píldora blanca con el nombre y la insignia azul de verificado (`verified()`).
+- **Los clips de jugadas van completos y grandes:** se muestra el cuadro 16:9 entero, casi a todo el ancho (680 px), para que se vea el arma, el kill feed y las habilidades. Nunca se recortan los lados para llenar un cuadro vertical.
+
 ## 5b. Videos de League of Legends
 - **Cuando Carlos pida un video de LoL, siempre se pone la marca de agua XE** (`motion_graphics/marcas/marca_xe.png`) en **todo** el video, arriba a la derecha: blanca sobre morado y morada sobre blanco.
 - **Los videos de Valorant son 100 % de Carlos:** llevan solo @DuplexDragon_, **sin** la marca XE.
