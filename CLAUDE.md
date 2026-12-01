@@ -79,7 +79,7 @@ Además, hay que mirar la hoja `--preview` de **todo** el video (unos 48 cuadros
 - **Trucos de FC 27** (`render/render_fc_skills.py`): mismo estilo que la guía de Hush. Morado y blanco, un truco por escena con su clip sincronizado, estrellas o "NUEVO EN FC 27", y los botones de PlayStation uno por uno con la tecla de Xbox debajo.
 - Cada entrega incluye:
   - el video final comprimido (`*_final.mp4`);
-  - la portada para IG en 4K y en 4:5 (`portada_tpl.py`);
+  - la portada para IG en 4K y en 4:5 (`portada_tpl.py`). **Siempre con fondo blanco y cuadrícula**: cinta morada con el título, pastilla negra, la persona o el jugador recortado y la pregunta en morado debajo, sin tapar a nadie. **Nunca fondo morado en la portada.**
   - la descripción para IG, TikTok y Shorts según `docs/REDES_SOCIALES.md` (**máximo 5 hashtags**).
 
 ## 5b. Videos de League of Legends
